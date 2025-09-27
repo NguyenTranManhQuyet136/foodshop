@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Shop</title>
+    <link rel="stylesheet" href="./main.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+</head>
+<body>
+
+
+
+
+    <header class="header">
+            <div class="selection">
+                <div class="home" onclick="scrollHome()">Trang chủ</div>
+                <div class="menu">Thực đơn
+                     <ul style="display: none;" id="menu_selection">
+                        <li onclick="scrollCom()" id="memu_selection_com">Cơm</li>
+                        <li onclick="scrollDoAnVat()" id="memu_selection_doanvat">Đồ ăn vặt</li>
+                        <li onclick="scrollTra()" id="memu_selection_tra">Trà</li>
+                        <li onclick="scrollTraSua()" id="memu_selection_trasua">Trà sữa</li>
+                        <li onclick="scrollToppingTraSua()" id="memu_selection_toppingtrasua">Topping Trà Sữa</li>
+                    </ul>
+                </div>
+                <div class="cart" onclick="turnOnOffCart()">Giỏ hàng <div class="quantity_cart status_close"><p class="quantity_text"></p></div> </div>
+                <div class="sale" onclick="scrollSale()">Khuyến mãi <img src="https://cdn-icons-png.flaticon.com/512/10786/10786066.png" alt=""></div> 
+                <div class="Contact" onclick="scrollContact()">Liên hệ</div>
+                <div class="notify" onclick="turnOnOffNotify()">Thông báo</div>
+            </div>
+
+            <img class="logo" src="./data/0f54e4b6-cbb6-4833-b6c9-1a6d30eb86ce.png" alt="">
+                
+            <div class="user_img" onclick="turnOnOffSelectionUser()">
+                <img src="./data/edc14259-765a-4f93-9925-68bb37ca2aed.png" alt="">
+                <ul class="selection_user status_close">
+                    <li onclick="showOrderHistory()">Lịch sử mua hàng</li>
+                    <li>Voucher</li>
+                    <li onclick="logout()" style="color: red;">Đăng xuất</li>
+                <ul>
+            </div>
+
+                
+    </header>
+
+    <div class="header-placeholder">
+        
+    </div>
+
+
+
+
+
+
+<div id="background">
+    <div class="slide-show">
+        <div class="list-images">
+            <img id="img_background_1" src="https://i-giadinh.vnecdn.net/2023/10/17/Buoc-8-Thanh-pham-1-8-2323-1697527935.jpg" alt="Image 1" />
+            <img id="img_background_2" src="https://i1-giadinh.vnecdn.net/2023/10/25/Thanh-pham-1-1-4907-1698218566.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=VRxSsOCoLbwGsmspRVaWeQ" alt="Image 2" />
+            <img id="img_background_3" src="https://i1-giadinh.vnecdn.net/2022/12/30/Thanh-pham-1-1-4274-1672386702.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=X11fmwbK68V0eJ3K3SahvQ" alt="Image 3" />
+            <img id="img_background_4" src="https://i1-giadinh.vnecdn.net/2022/09/13/-2352-1663058196.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=ptgaO1q0szTAt1itlfXRxg" alt="Image 4" />
+        </div>
+        <div class="btns">
+            <div id="btn-left" class="btn-left btn"><i class="bx bx-chevron-left"></i></div>
+            <div id="btn-right" class="btn-right btn"><i class="bx bx-chevron-right"></i></div>
+        </div>
+        <div class="index-images">
+            <div class="index-item index-item-0 active"></div>
+            <div class="index-item index-item-1"></div>
+            <div class="index-item index-item-2"></div>
+            <div class="index-item index-item-3"></div>
+        </div>
+    </div>
+    
+    <h3>F O O D S H O P</h3>
+</div>
+
+
+
+
+    <div class="filter_box"> 
+        <input type="text" id="search_input" placeholder="Tìm món ăn." />
+
+        <select id="select_type">
+            <option value="">Tất cả loại món</option>
+            <option value="com">Cơm</option>
+            <option value="doanvat">Đồ ăn vặt</option>
+            <option value="tra">Trà</option>
+            <option value="trasua">Trà sữa</option>
+            <option value="topping">Topping trà sữa</option>
+        </select>
+
+        <input type="text" id="min_price_input" placeholder="Giá min (VND)" />
+        <input type="text" id="max_price_input" placeholder="Giá max (VND)" />
+
+        <button onclick="searchFilter()">Tìm kiếm</button>
+    </div>
+
+
+
+
+    <div class="product_name">
+        <div style="display: inline-block;" id="product_name_com">CƠM</div>
+    </div>
+
+    <div id="products_display_com_area"></div>
+    
+    <div class="product_name">
+        <div style="display: inline-block;" id="product_name_doanvat">ĐỒ ĂN VẶT</div>
+    </div>
+
+    <div id="products_display_doanvat_area"></div>
+    
+    <div class="product_name">
+        <div style="display: inline-block;" id="product_name_tra">TRÀ</div>
+    </div>
+
+    <div id="products_display_tra_area"></div>
+    
+    <div class="product_name">
+        <div style="display: inline-block;" id="product_name_trasua">TRÀ SỮA</div>
+    </div>
+
+    <div id="products_display_trasua_area"></div>
+
+
+    <div class="product_name">
+        <div style="display: inline-block;" id="product_name_toppingtrasua">TOPPING TRÀ SỮA</div>
+    </div>
+    
+    <div id="products_display_topping_area"></div>
+
+    <div class="product_name">
+        <div style="display: inline-block; " id="product_name_khuyenmai"><img style="transform: translateX(-150%);" style="" src="https://english4u.com.vn/Uploads/files/image.png" alt="">KHUYẾN MÃI<img style="transform: translateX(50%);" src="https://english4u.com.vn/Uploads/files/image.png" alt=""></div>
+    </div>
+     
+    <div id="products_display_khuyenmai_area"></div>
+
+    <div style="display: none;" id="filtered_area">
+    </div>
+
+    
+
+    <div id="modal_bill" class="modal_bill status_close">
+        <div class="bill-box">
+
+            <div class="turn_off_cart" onclick="turnOnOffCart()">
+                <img class="img_turn_off_cart" src="https://images.icon-icons.com/2716/PNG/512/x_icon_172786.png" alt="">
+            </div>
+
+            <div class="order_area"><p class="title_bill">GIỎ HÀNG</p>
+                <div class="display_area">
+                    <ol id="products_list_name" style="font-size: 20px;">Tên món</ol>
+                    <ol id="products_list_quantity" style="font-size: 20px;">Số lượng</ol>
+                    <ol id="products_list_price" style="font-size: 20px;">Thành tiền</ol>
+                    <ol id="products_list_remove" style="font-size: 20px;"></ol>
+                    <div id="empty_image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAefEeryx-4ccDfU86OgdlyxdcNji0XqCkcw&s" 
+                        alt="">
+                        <p>Vui lòng chọn sản phẩm !!!</p>
+                    </div>
+                </div>
+                <div id="sum_price_area">
+                    <p id="sum_price_text">Tổng tiền: 12 VND</p>
+                </div>
+            </div>
+            <div class="purchase_area"><p class="title_bill">THÔNG TIN KHÁCH HÀNG</p>
+                <input type="text" id="fullname_box" class="info-box" placeholder="Họ và tên">
+                <input type="text" id="phonenumber_box" class="info-box" placeholder="Số điện thoại">
+                <input type="text" id="address_box" class="info-box" placeholder="Địa chỉ">
+                <button class="submit_btn" onclick="infoCheck()">Đặt hàng</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal_notify status_close" id="modal_notify">
+        <div class="notify-box">
+            <!-- nút đóng -->
+            <div class="turn_off_notify" onclick="turnOnOffNotify()">
+                <img class="img_turn_off_notify" src="https://images.icon-icons.com/2716/PNG/512/x_icon_172786.png" alt="Đóng">
+            </div>
+
+
+            <!-- nội dung thông báo -->
+            <div class="notify_content">
+                <p class="title_notify">THÔNG BÁO</p>
+                <ul id="notify_list">
+                    <li>📢 <a href="javascript:void(0)" onclick="scrollToProduct('002')">Món mới: Cơm Rang Dưa Bò!</a></li>
+                    <li>📢 <a href="javascript:void(0)" onclick="scrollToProduct('003')">Món mới: Cơm Rang Thập Cẩm!</a></li>
+                    <li>📢 <a href="javascript:void(0)" onclick="scrollToProduct('006')">Món mới: Cơm Rang Hải Sản!</a></li>
+                    <li>📢 <a href="javascript:void(0)" onclick="scrollToProduct('008')">Món mới: Cơm rang Kim Chi!</a></li>
+                    <li>🔥 <a href="#products_display_topping_area" >Ưu đãi giờ vàng: 17h-19h mỗi ngày</a></li>  <!-- gắn id mục cần tớitới -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modal_evaluate"  class="modal_evaluate">
+        <div class="modal-content">
+            <span class="close" id="closeModalBtn">&times;</span>
+            <label for="tenMon">Nhập món ăn:</label>
+            <input type="text" id="tenMon" placeholder="Nhập tên món...">
+            <div class="modal-content1">
+                <label for="star">Chọn số sao:</label>
+            </div>
+            
+            <select id="star">
+                <option value="">--Chọn số sao--</option>
+                <option value="1">1 sao</option>
+                <option value="2">2 sao</option>
+                <option value="3">3 sao</option>
+                <option value="4">4 sao</option>
+                <option value="5">5 sao</option>
+            </select>
+
+            <label for="nhanXet">Nhận xét:</label>
+            <textarea id="nhanXet" placeholder="Cảm nhận của bạn..."></textarea>
+
+            <button onclick="guiDanhGia()">Gửi đánh giá</button>
+        </div>
+    </div>
+
+    <div class="rating">
+        <div id="ketQuaDanhGia">
+            <div id="danhgiasanpham_text">
+                <p>ĐÁNH GIÁ SẢN PHẨM</p>
+            </div>
+            <ul id="danhSachDanhGia">
+            </ul>
+        </div>
+    </div>
+
+    <div  id="orderHistoryModal" class="modal_history status_close">
+        <div class="modal_history_content" style="max-height: 70vh; overflow-y: auto;">
+            <span class="close" onclick="toggleOrderHistoryModal()">&times;</span>
+            <h2>Lịch sử mua hàng</h2>
+            <div id="orderHistoryContent"></div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+            <h3>Thông tin liên hệ</h3>
+            <p><strong>AE SCRIPT</strong></p>
+            <p>Địa chỉ: Đường Hoàng Quốc Việt</p>
+            <p>Điện thoại: 0123456789</p>
+            <p>Hộp thư: aescript@gmail.com</p>
+            </div>
+
+            <div class="footer-column">
+            <h3>Chính sách</h3>
+            <ul>
+                <li><p>Chính sách và quy định chung</p></li>
+                <li><p>Chính sách thanh toán</p></li>
+                <li><p>Chính sách bảo mật</p></li>
+                <li><p>Vận chuyển và giao nhận</p></li>
+            </ul>
+            </div>
+
+            <div class="footer-column">
+            <h3>Kết nối với chúng tôi</h3>
+            <p>Facebook | E-mail</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <footer class="footer1">
+        <p class="footer-text"> © 2025 Món ngon. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+    
+
+    
+    
+
+    <!----------------------- Javascript ------------------------>
+    <script src="./main.js">
+    </script>
+</body>
+</html>
